@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đếm ngược 2026</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Ảnh nền */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("background.jpg") center/cover no-repeat;
+    z-index:-2;
+}
+
+/* Overlay tối */
+body::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:-1;
+}
+
+/* Khung nội dung */
+.container{
+    text-align:center;
+}
+
+/* Tiêu đề */
+.title{
+    font-size:48px;
+    font-weight:800;
+    color:#f5f27c;
+    letter-spacing:4px;
+    margin-bottom:40px;
+    text-shadow:0 4px 10px rgba(0,0,0,.6);
+}
+
+/* Countdown */
+.countdown{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+}
+
+/* Ô số */
+.time-box{
+    width:110px;
+    height:120px;
+    background:#ffffff;
+    color:#111;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:56px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+/* Dấu : */
+.separator{
+    font-size:50px;
+    font-weight:bold;
+    color:#fff;
+    margin-bottom:10px;
+}
+
+/* Mobile */
+@media (max-width:600px){
+    .title{
+        font-size:32px;
+        margin-bottom:25px;
+    }
+    .time-box{
+        width:80px;
+        height:90px;
+        font-size:42px;
+    }
+    .separator{
+        font-size:36px;
+    }
+}
+
+/* ====== 10 GIÂY CUỐI – CHỈ CÒN 1 Ô ====== */
+.countdown.final{
+    gap:0;
+}
+
+.countdown.final #hours,
+.countdown.final #minutes,
+.countdown.final #sep1,
+.countdown.final #sep2{
+    display:none;
+}
+
+/* Phóng to ô giây */
+.countdown.final .seconds{
+    width:180px;
+    height:200px;
+    font-size:96px;
+    border-radius:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">ĐẾM NGƯỢC 2026</div>
+
+
+
+<div class="countdown" id="countdown">
+    <div class="time-box" id="hours">00</div>
+    <div class="separator" id="sep1">:</div>
+
+    <div class="time-box" id="minutes">00</div>
+    <div class="separator" id="sep2">:</div>
+
+    <div class="time-box seconds" id="seconds">00</div>
+</div>
+
+
+<script>
+const targetDate = new Date("2026-01-01T00:00:00").getTime();
+let redirected = false;
+
+function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const countdown = document.getElementById("countdown");
+
+    // Nếu đã hết giờ
+    if(distance <= 0){
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        if(!redirected){
+            redirected = true;
+
+            document.body.style.transition = "opacity 1s";
+            document.body.style.opacity = 0;
+
+            setTimeout(()=>{
+                window.location.href = "index1.html";
+            },1000);
+        }
+        return;
+    }
+
+    // Tính giờ – phút – giây thật
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    // Hiển thị
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2,"0");
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2,"0");
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2,"0");
+
+    // 🔥 10 GIÂY CUỐI → CHUYỂN SANG 1 Ô
+    if(distance <= 10000){
+        countdown.classList.add("final");
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</script>
+</body>
+</html>
